@@ -24,31 +24,31 @@ TemplateData::addToHook("head_js", '<script src="' . PATH_JS . 'code.js" defer><
 
 	<pre class="code-container">
 		<code class="php">
-	/**
-	 * Returns the correct rounded currency as float from the given value
-	 *
-	 * @param int|float|string $value
-	 * @return float
-	 */
-	public static function getRoundedCurrency(int|float|string $value): float {
-		if( is_string($value) ) {
-			// if both , and . (eg. 1.235,23 oder 1,235.23)
-			if( str_contains($value, ',') && str_contains($value, '.') ) {
-				if( strpos($value, ',') < strpos($value, '.') ) {
-					// englisch format (1,235.23) -> remove the ','
-					$value = str_replace(',', '', $value);
-				} else {
-					// german format (1.235,23) -> remove the '.' and then replace ',' to '.'
-					$value = str_replace(array('.', ','), array('', '.'), $value);
+			/**
+			 * Returns the correct rounded currency as float from the given value
+			 *
+			 * @param int|float|string $value
+			 * @return float
+			 */
+			public static function getRoundedCurrency(int|float|string $value): float {
+				if( is_string($value) ) {
+					// if both , and . (eg. 1.235,23 oder 1,235.23)
+					if( str_contains($value, ',') && str_contains($value, '.') ) {
+						if( strpos($value, ',') < strpos($value, '.') ) {
+							// englisch format (1,235.23) -> remove the ','
+							$value = str_replace(',', '', $value);
+						} else {
+							// german format (1.235,23) -> remove the '.' and then replace ',' to '.'
+							$value = str_replace(array('.', ','), array('', '.'), $value);
+						}
+					} else {
+						// only one separator (eg. 1235,23)
+						$value = str_replace(',', '.', $value);
+					}
+					$value = (float)$value;
 				}
-			} else {
-				// only one separator (eg. 1235,23)
-				$value = str_replace(',', '.', $value);
+				return round($value * 100) / 100;
 			}
-			$value = (float)$value;
-		}
-		return round($value * 100) / 100;
-	}
 		</code>
 	</pre>
 </div>

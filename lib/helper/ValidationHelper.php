@@ -6,18 +6,18 @@ use lib\App;
 
 class ValidationHelper {
 
-	private const regex_street = '/^\d*[a-zA-Z|ÖÜÄöäüß]+([\s|-]?[A-Za-z|ÖÜÄöäüß]+)*\.?$/u';
-	private const regex_street_nr = '/^\d+[a-z]?\s?(-\s?\d+[a-z]?)?$/';
-	private const regex_street_complete = '/^\d*[a-zA-Z|ÖÜÄöäüß]+([\s|-]?[A-Za-z|ÖÜÄöäüß]+)*\.?\s\d+[a-z]?\s?(-\s?\d+[a-z]?)?$/u';
+	private const regex_street = '/^\d*\p{L}+([\s-]?[\d\p{L}]+)*\.?$/u';
+	private const regex_street_nr = '/^\d+[a-zA-Z]?\s?(-\s?\d+[a-zA-Z]?)?$/';
+	private const regex_street_complete = '/^\d*\p{L}+([\s-]?[\d\p{L}]+)*\.?\s\d+[a-zA-Z]?\s?(-\s?\d+[a-zA-Z]?)?$/u';
 	private const regex_zipcode = '/^\d{5}$/';
-	private const regex_city = '/^[a-zA-Z|ÖÄÜöäüß]+([\s|-]?[A-Za-z|ÖÜÄöäüß]+)*$/u';
-	private const regex_phone_county_code = '/^\+\d{1,3}$/';
-	private const regex_phone_city_code = '/^(\(\d{2,5}\)|-?\d{2,5})$/';
-	private const regex_phone_number = '/^-?\d{3,9}(-\d{1,5})?$/';
-	private const regex_phone_complete = '/^\+\d{1,3}\s?(\(\d{2,5}\)|-?\d{2,5})\s?-?\d{3,9}(-\d{1,5})?$/';
-	private const regex_mobil_prefix = '/^\d{3,5}$/';
-	private const regex_mobil_number = '/^\d{3,9}$/';
-	private const regex_mobil_complete = '/^\d{3,5}\s\d{3,9}$/';
+	private const regex_city = '/^\p{L}+([\s-]?\p{L}+)*$/u';
+	private const regex_phone_county_code = '/^(\+\d{1,3})$/';
+	private const regex_phone_city_code = '/^(\(\d{2,5}\)|\d{2,5}\s*\/?)$/';
+	private const regex_phone_number = '/^(\d{2,11})$/';
+	private const regex_phone_complete = '/^(\+\d{1,3})?\s*(\(\d{2,5}\)|\d{2,5}\s*\/?)[\s-]*(\d{2,11})$/';
+	private const regex_mobil_prefix = '/^(\(\d{3,5}\)|\d{3,5}\s*\/?)$/';
+	private const regex_mobil_number = '/^(\d{4,11})$/';
+	private const regex_mobil_complete = '/^(\(\d{3,5}\)|\d{3,5}\s*\/?)\s*(\d{4,11})$/';
 
 	public static function isValidEmail(string $value): bool {
 		return filter_var($value, FILTER_VALIDATE_EMAIL);
