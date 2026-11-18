@@ -4,16 +4,17 @@ use lib\App;
 use lib\core\classes\Language;
 use lib\core\classes\TemplateData;
 use lib\core\enums\RequestMethod;
+use lib\helper\HtmlHelper;
 
 $lang = App::getInstanceOf(Language::class);
 
 TemplateData::set("title", "Rollen");
 $role_tree = TemplateData::get("role_tree");
 $tree_array = [];
-$role_tree->getRolesAsArray(0, $tree_array);
+$role_tree->getRolesAsArray(null, $tree_array);
 
 $html = "";
-$role_tree->buildHtmlTree(0, $html);
+HtmlHelper::buildRoleHtml(null, $html, $role_tree);
 $first = true;
 ?>
 <div class="container-fluid">

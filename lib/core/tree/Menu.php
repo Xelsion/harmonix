@@ -2,9 +2,6 @@
 
 namespace lib\core\tree;
 
-use Exception;
-use lib\App;
-use lib\core\exceptions\SystemException;
 use lib\core\Router;
 
 /**
@@ -16,7 +13,7 @@ use lib\core\Router;
  */
 class Menu extends TreeWalker {
 
-	private readonly Router $router;
+	public readonly Router $router;
 
 	public function __construct(Router $router) {
 		parent::__construct();
@@ -33,6 +30,13 @@ class Menu extends TreeWalker {
 	}
 
 	/**
+	 * @return array
+	 */
+	public function getMenuItems(): array {
+		return $this->nodes;
+	}
+
+	/**
 	 * Created a new MenuItem and adds it to the
 	 * tree structure
 	 *
@@ -41,54 +45,9 @@ class Menu extends TreeWalker {
 	 * @param string $name
 	 * @param string $target
 	 */
-	public function insertMenuItem(int $id, ?int $child_of, string $name, string $target): void {
+	public function createMenuItem(int $id, ?int $child_of, string $name, string $target): void {
 		$item = new MenuItem($id, $child_of, $name, $target);
 		$this->addMenuItem($item);
-	}
-
-	/**
-	 * Returns the menu as html &lt;ul&gt;&lt;li&gt; string
-	 *
-	 * @return string
-	 *
-	 * @throws SystemException
-	 */
-	public function getAsHtml(): string {
-		$html = '';
-		$this->buildHtmlTree(null, $html);
-		return $html;
-	}
-
-	/**
-	 * builds the &lt;ul&gt;&lt;li&gt; structure from the menu as tree
-	 *
-	 * @param int|null $parent_id
-	 * @param $html
-	 * @throws SystemException
-	 */
-	public function buildHtmlTree(?int $parent_id, &$html): void {
-		try {
-			$children = $this->getChildrenOf($parent_id);
-			if( !empty($children) ) {
-				$html .= '<ul>';
-				foreach( $children as $child ) {
-					$route = $this->router->getRouteFor($child->target);
-					if( isset($route["controller"], $route["method"]) && App::$auth->hasAccessTo($route["controller"], $route["method"]) ) {
-						$has_children = $this->hasChildren($child->id);
-						$class = ($has_children) ? "has-children" : "";
-						$html .= '<li class="' . $class . '">';
-						$html .= $child->getLink();
-						if( $has_children ) {
-							$this->buildHtmlTree($child->id, $html);
-						}
-						$html .= '</li>';
-					}
-				}
-				$html .= '</ul>';
-			}
-		} catch( Exception $e ) {
-			throw new SystemException($e->getFile(), $e->getLine(), $e->getMessage(), $e->getCode(), $e->getPrevious());
-		}
 	}
 
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace modules\fwinfos\repositories;
+namespace modules\fw_infos\repositories;
 
 use lib\core\abstracts\ARepository;
 

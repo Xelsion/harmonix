@@ -1,6 +1,6 @@
 <?php
 
-namespace modules\fwdebug;
+namespace modules\fw_debug;
 
 use lib\App;
 use lib\core\abstracts\AModule;
@@ -34,8 +34,8 @@ class Module extends AModule {
 	 */
 	public function onAfterRouting(array $route): void {
 		if( $this->debugging ) {
-			TemplateData::set('fwdebug_controller', $route["controller"]);
-			TemplateData::set('fwdebug_controller_method', $route["method"]);
+			TemplateData::set('fw_debug_controller', $route["controller"]);
+			TemplateData::set('fw_debug_controller_method', $route["method"]);
 		}
 	}
 
@@ -46,11 +46,11 @@ class Module extends AModule {
 	 */
 	public function onBeforeResponse(?Template $template): void {
 		if( $this->debugging && $template !== null ) {
-			TemplateData::set('fwdebug_messages', App::$storage->get("debug"));
-			TemplateData::set('fwdebug_actor', App::$curr_actor->first_name . ' ' . App::$curr_actor->last_name);
-			TemplateData::set('fwdebug_actor_role', App::$curr_actor_role->name);
-			TemplateData::set('fwdebug_sql_entries', App::$analyser->getEntries());
-			$debug_template = new Template(__DIR__ . '/templates/fwdebug.html');
+			TemplateData::set('fw_debug_messages', App::$storage->get("debug"));
+			TemplateData::set('fw_debug_actor', App::$curr_actor->first_name . ' ' . App::$curr_actor->last_name);
+			TemplateData::set('fw_debug_actor_role', App::$curr_actor_role->name);
+			TemplateData::set('fw_debug_sql_entries', App::$analyser->getEntries());
+			$debug_template = new Template(__DIR__ . '/templates/fw_debug.html');
 			TemplateData::addTemplateToHook('body_bottom', $debug_template);
 		}
 	}

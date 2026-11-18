@@ -1,6 +1,6 @@
 <?php
 
-namespace modules\fwinfos\controller;
+namespace modules\fw_infos\controller;
 
 use lib\core\abstracts\AController;
 use lib\core\abstracts\AResponse;
@@ -21,7 +21,7 @@ class MyController extends AController {
 	#[Route("", RequestMethod::GET)]
 	public function index(): AResponse {
 		$template = new Template(PATH_VIEWS . "template.html");
-		$view = new Template(PATH_MODULES . "fwinfos" . DIRECTORY_SEPARATOR . "templates/index.html");
+		$view = new Template(PATH_MODULES . "fw_infos" . DIRECTORY_SEPARATOR . "templates/index.html");
 		TemplateData::set("view", $view->parse(), true);
 
 		return new HtmlResponse($template);

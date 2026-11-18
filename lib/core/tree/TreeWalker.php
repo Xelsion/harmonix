@@ -35,10 +35,10 @@ class TreeWalker {
 	 * Returns a node by the given id or null if
 	 * the node was not found
 	 *
-	 * @param int $node_id
+	 * @param int|null $node_id
 	 * @return TreeNode|null
 	 */
-	public function getNode(int $node_id): ?TreeNode {
+	public function getNode(?int $node_id): ?TreeNode {
 		return $this->nodes[$node_id] ?? null;
 	}
 
@@ -46,10 +46,10 @@ class TreeWalker {
 	 * Returns the parent node of the node with the given
 	 * id or null if it contains no parent
 	 *
-	 * @param int $node_id
+	 * @param int|null $node_id
 	 * @return TreeNode|null
 	 */
-	public function getParentOf(int $node_id): ?TreeNode {
+	public function getParentOf(?int $node_id): ?TreeNode {
 		$node = $this->getNode($node_id);
 		return (!is_null($node)) ? $this->getNode($node->child_of) : null;
 	}
@@ -75,7 +75,7 @@ class TreeWalker {
 	 */
 	public function getChildrenOf(?int $node_id): array {
 		return array_filter($this->nodes, static function($current_node) use ($node_id) {
-			return (int)$current_node->child_of === (int)$node_id;
+			return $current_node->child_of === $node_id;
 		});
 	}
 
@@ -135,15 +135,14 @@ class TreeWalker {
 	 * @return array
 	 */
 	public function getDescendantsOf(int $node_id, array &$results = array()): array {
-		$descendants = $results;
 		$curr_children = $this->getChildrenOf($node_id);
 		foreach( $curr_children as $id => $child ) {
-			$descendants[$id] = $child;
-			if( $child->hasChildren() ) {
-				$this->getDescendantsOf($child->id, $descendants);
+			$results[$id] = $child;
+			if( $this->hasChildren($child->id) ) {
+				$this->getDescendantsOf($child->id, $results);
 			}
 		}
-		return $descendants;
+		return $results;
 	}
 
 	/**

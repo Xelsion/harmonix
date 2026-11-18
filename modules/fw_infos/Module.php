@@ -1,6 +1,6 @@
 <?php
 
-namespace modules\fwinfos;
+namespace modules\fw_infos;
 
 use lib\App;
 use lib\core\abstracts\AModule;
@@ -24,7 +24,7 @@ class Module extends AModule {
 	}
 
 	public function controllerDirectories(): array {
-		return array("www" => PATH_MODULES . "fwinfos/controller");
+		return array("www" => PATH_MODULES . "fw_infos/controller");
 	}
 
 	/**
@@ -53,7 +53,7 @@ class Module extends AModule {
 			$elapsed_time = $this->timer->getElapsedTimeFormatted(TimeFormat::MILLI);
 			TemplateData::addHookName('build_time');
 			TemplateData::set('build_time', $elapsed_time);
-			TemplateData::addTemplateToHook('footer', new Template(__DIR__ . '/templates/fwinfo.html'));
+			TemplateData::addTemplateToHook('footer', new Template(__DIR__ . '/templates/fw_info.html'));
 		}
 	}
 }

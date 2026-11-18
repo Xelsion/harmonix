@@ -3,7 +3,12 @@
 namespace lib\helper;
 
 use Exception;
+use lib\App;
+use lib\core\exceptions\SystemException;
+use lib\core\tree\Menu;
+use lib\core\tree\RoleTree;
 use models\ActorRoleModel;
+use Throwable;
 
 readonly class HtmlHelper {
 
@@ -14,7 +19,7 @@ readonly class HtmlHelper {
 	 *
 	 * @return void
 	 *
-	 * @throws \lib\core\exceptions\SystemException
+	 * @throws SystemException
 	 */
 	public static function getRoleOptions(ActorRoleModel $curr_role, int $selected, string &$output): void {
 		$output .= '<option value="' . $curr_role->id . '"' . (($curr_role->id === $selected) ? ' selected="selected"' : '') . '>' . escaped_string($curr_role->name) . '</option>';
@@ -167,6 +172,67 @@ readonly class HtmlHelper {
 			$field .= '<input type="text" name="' . $field_name . '" value="' . $value . '" />';
 		}
 		return $field;
+	}
+
+	/**
+	 * @param int|null $parent_id
+	 * @param $html
+	 * @param Menu $menu
+	 * @return void
+	 * @throws SystemException
+	 */
+	public static function buildMenuHtml(?int $parent_id, &$html, Menu $menu): void {
+		try {
+			$children = $menu->getChildrenOf($parent_id);
+			if( !empty($children) ) {
+				$html .= '<ul>';
+				foreach( $children as $child ) {
+					$route = $menu->router->getRouteFor($child->target);
+					if( isset($route["controller"], $route["method"]) && App::$auth->hasAccessTo($route["controller"], $route["method"]) ) {
+						$has_children = $menu->hasChildren($child->id);
+						$class = ($has_children) ? "has-children" : "";
+						$html .= '<li class="' . $class . '">';
+						$html .= $child->getLink();
+						if( $has_children ) {
+							self::buildMenuHtml($child->id, $html, $menu);
+						}
+						$html .= '</li>';
+					}
+				}
+				$html .= '</ul>';
+			}
+		} catch( Throwable $e ) {
+			throw new SystemException($e->getFile(), $e->getLine(), $e->getMessage(), $e->getCode(), $e->getPrevious());
+		}
+	}
+
+	/**
+	 * @param int|null $parent_id
+	 * @param string $html
+	 * @param RoleTree $role_tree
+	 * @return void
+	 * @throws SystemException
+	 */
+	public static function buildRoleHtml(?int $parent_id, string &$html, RoleTree $role_tree): void {
+		try {
+			$children = $role_tree->getChildrenOf($parent_id);
+			if( !empty($children) ) {
+				$html .= '<ul>';
+				foreach( $children as $child ) {
+					$has_children = $role_tree->hasChildren($child->id);
+					$class = ($has_children) ? "contains-children" : "";
+					$html .= '<li class="' . $class . '">';
+					$html .= $child->name;
+					if( $has_children ) {
+						self::buildRoleHtml($child->id, $html, $role_tree);
+					}
+					$html .= '</li>';
+				}
+				$html .= '</ul>';
+			}
+		} catch( Exception $e ) {
+			throw new SystemException($e->getFile(), $e->getLine(), $e->getMessage(), $e->getCode(), $e->getPrevious());
+		}
 	}
 
 }

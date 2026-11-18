@@ -19,6 +19,11 @@
       <phpcs_by_interpreter asDefaultInterpreter="true" interpreter_id="e69ad4c8-8188-439d-aad1-8e0a8fc05863" timeout="30000" />
     </phpcs_settings>
   </component>
+  <component name="PhpIncludePathManager">
+    <include_path>
+      <path value="$PROJECT_DIR$/../../Server/php/8.5.12" />
+    </include_path>
+  </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.5">
     <option name="suggestChangeDefaultLanguageLevel" value="false" />
   </component>

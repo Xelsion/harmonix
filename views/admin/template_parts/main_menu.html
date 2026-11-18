@@ -2,24 +2,22 @@
 
 use lib\App;
 use lib\core\tree\Menu;
+use lib\helper\HtmlHelper;
 
 $menu = App::getInstanceOf(Menu::class);
-$menu->insertMenuItem(100, null, "Home", "/");
+$menu->createMenuItem(100, null, "Home", "/");
+$menu->createMenuItem(200, null, "Configuration", "/config");
+$menu->createMenuItem(300, null, "Benutzer", "/actors");
+$menu->createMenuItem(310, 300, "Benutzer erstellen", "/actors/create");
+$menu->createMenuItem(320, 300, "Benutzer-Typen", "/actor-types");
+$menu->createMenuItem(321, 320, "Benutzer-Typ erstellen", "/actor-types/create");
+$menu->createMenuItem(400, null, "Rollen", "/actor-roles");
+$menu->createMenuItem(410, 400, "Rolle erstellen", "/actor-roles/create");
+$menu->createMenuItem(500, null, "Zugriffsrechte", "/restrictions");
+$menu->createMenuItem(510, 500, "Zugriffs Typen", "/restrictions/types");
+$menu->createMenuItem(511, 510, "Type erstellen", "/restrictions/types/create");
+$menu->createMenuItem(600, null, "Routen", "/routes");
 
-$menu->insertMenuItem(200, null, "Configuration", "/config");
-
-$menu->insertMenuItem(300, null, "Benutzer", "/actors");
-$menu->insertMenuItem(310, 300, "Benutzer erstellen", "/actors/create");
-$menu->insertMenuItem(320, 300, "Benutzer-Typen", "/actor-types");
-$menu->insertMenuItem(321, 320, "Benutzer-Typ erstellen", "/actor-types/create");
-
-$menu->insertMenuItem(400, null, "Rollen", "/actor-roles");
-$menu->insertMenuItem(410, 400, "Rolle erstellen", "/actor-roles/create");
-
-$menu->insertMenuItem(500, null, "Zugriffsrechte", "/restrictions");
-$menu->insertMenuItem(510, 500, "Zugriffs Typen", "/restrictions/types");
-$menu->insertMenuItem(511, 510, "Type erstellen", "/restrictions/types/create");
-
-$menu->insertMenuItem(600, null, "Routen", "/routes");
-
-echo $menu->getAsHtml();
+$menu_html = "";
+HtmlHelper::buildMenuHtml(null, $menu_html, $menu);
+echo $menu_html;

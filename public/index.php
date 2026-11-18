@@ -7,9 +7,9 @@
  */
 declare(strict_types=1);
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
+error_reporting(0);
 
 use lib\App;
 use lib\core\abstracts\ALoggableException;
@@ -50,8 +50,9 @@ try {
 
 	// print the output buffer and empty it
 	ob_end_flush();
-} catch( Exception $e ) {
+} catch( Throwable $e ) {
 	try {
+		ob_clean();
 		$environment = $config->getSectionValue("system", "environment");
 		if( $config->getSectionValue($environment, "show_errors") ) {
 			$view = new Template(PATH_VIEWS_ROOT . "exception.html");
@@ -67,7 +68,7 @@ try {
 		} else { // else we have to use our logger to log the exception
 			$runtime_logger->log($e->getFile(), $e->getLine(), $e->getMessage(), $e->getTrace());
 		}
-	} catch( Exception $e ) {
+	} catch( Throwable $e ) {
 		die($e->getMessage());
 	}
 } finally {

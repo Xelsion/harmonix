@@ -202,7 +202,7 @@ class PDOConnection {
 	 */
 	private function ensureTableInfosLoaded(): void {
 		if( !$this->table_infos_loaded ) {
-			$this->collectTableInfos($this->db_name);
+			$this->collectTableInfos();
 			$this->table_infos_loaded = true;
 		}
 	}
@@ -272,6 +272,7 @@ class PDOConnection {
 				"modified" => $last_mod
 			];
 		}
+
 	}
 
 	/**

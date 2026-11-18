@@ -2,7 +2,6 @@
 
 namespace lib;
 
-use Exception;
 use lib\core\abstracts\AController;
 use lib\core\abstracts\AMiddleware;
 use lib\core\abstracts\AResponse;
@@ -25,6 +24,7 @@ use lib\core\Router;
 use lib\core\tree\RoleTree;
 use models\ActorModel;
 use models\ActorRoleModel;
+use Throwable;
 
 /**
  * The App class of type setAsSingleton
@@ -115,7 +115,7 @@ class App {
 	 * @throws SystemException
 	 */
 	public function addMiddleware(string $middleware): void {
-		if( get_parent_class($middleware) === AMiddleware::class ) {
+		if( is_subclass_of($middleware, AMiddleware::class) ) {
 			$this->middleware[] = $middleware;
 		} else {
 			throw new SystemException(__FILE__, __LINE__, $middleware . " is not a valid implementation of " . AMiddleware::class, 1001);
@@ -158,12 +158,12 @@ class App {
 		try {
 			$route = $router->getRoute(self::$request);
 			if( empty($route) ) { // no route found
-				$self::$request->request_uri = "/error/404";
+				self::$request->request_uri = "/error/404";
 				$route = $router->getRoute(self::$request);
 			}
-		} catch( Exception $e ) { // route was found but with mismatching arguments
+		} catch( Throwable $e ) { // route was found but with mismatching arguments
 			self::$storage->set("message", $e->getMessage());
-			$self::$request->request_uri = "/error/400";
+			self::$request->request_uri = "/error/400";
 			$route = $router->getRoute(self::$request);
 		}
 		self::$module_manager->runAfterRouting($route);
@@ -186,7 +186,6 @@ class App {
 
 			// Has the current actor access to this request?
 			if( self::$auth->hasAccess() ) {
-
 				// Get the Response obj from the controller
 				try {
 					$resolver = new MethodResolver(self::$class_manager, $controller, $method, $params);
@@ -194,7 +193,7 @@ class App {
 
 					// module hook 'afterController'
 					self::$module_manager->runAfterController($this::$response);
-				} catch( Exception $e ) {
+				} catch( Throwable $e ) {
 					throw new SystemException(__FILE__, __LINE__, "Method Injection failed: " . $e->getMessage());
 				}
 			} else {
@@ -202,7 +201,7 @@ class App {
 			}
 		} else {
 			// No valid controller found
-			throw new SystemException(__FILE__, __LINE__, "Controller for request " . $self::$request->request_uri . " cant be found!");
+			throw new SystemException(__FILE__, __LINE__, "Controller for request " . self::$request->request_uri . " cant be found!");
 		}
 	}
 
@@ -214,13 +213,13 @@ class App {
 	 */
 	public function getResponseOutput(): string {
 		if( $this::$response === null ) {
-			throw new SystemException(__FILE__, __LINE__, "Response for request " . $self::$request->request_uri . " is empty!");
+			throw new SystemException(__FILE__, __LINE__, "Response for request " . self::$request->request_uri . " is empty!");
 		}
 		$this::$response->setHeaders();
 
 		// module hook 'beforeResponse'
-		self::$module_manager->runBeforeResponse($this::$response->template);
 		if( $this::$response instanceof HtmlResponse ) {
+			self::$module_manager->runBeforeResponse($this::$response->template);
 			$this::$response->parseTemplate();
 		}
 		return $this::$response->getOutput();

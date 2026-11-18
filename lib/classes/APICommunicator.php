@@ -4,7 +4,6 @@ namespace lib\classes;
 
 use CurlHandle;
 use Exception;
-use JsonException;
 use lib\core\enums\RequestMethod;
 use RuntimeException;
 
@@ -55,7 +54,7 @@ class APICommunicator {
 	 * @param object|array|null $data
 	 * @return mixed
 	 */
-	public function call(string $url, RequestMethod $method = RequestMethod::GET, object|array $data = null): mixed {
+	public function call(string $url, RequestMethod $method = RequestMethod::GET, object|array|null $data = null): mixed {
 		try {
 			if( !str_starts_with($url, "/") ) {
 				$url = '/' . $url;
@@ -97,16 +96,13 @@ class APICommunicator {
 	}
 
 	/**
+	 * Returns if the given string is valid JSON string
+	 *
 	 * @param string $string
 	 * @return bool
 	 */
 	public static function isJson(string $string): bool {
-		try {
-			json_decode($string, true, 512, JSON_THROW_ON_ERROR);
-			return json_last_error() === JSON_ERROR_NONE;
-		} catch( JsonException ) {
-			return false;
-		}
+		return json_validate($string);
 	}
 
 }
