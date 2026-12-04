@@ -45,17 +45,15 @@ class ClassManager {
 	}
 
 	/**
-	 * Returns an instance for the given namespace
+	 * Returns the instance for the given namespace
 	 * Given args contains to be key-value pairs and the keys must match the parameter names of the
 	 * targets class constructor or methode.
 	 *
 	 * @param string $namespace
-	 * @param string $method
+	 * @param string|null $method
 	 * @param array $args
-	 *
 	 * @return mixed
-	 *
-	 * @throws \lib\core\exceptions\SystemException
+	 * @throws SystemException
 	 */
 	public function get(string $namespace, ?string $method = null, array $args = []): mixed {
 		try {

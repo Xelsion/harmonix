@@ -32,10 +32,8 @@ class ModuleManager {
 		'beforeResponse'  => []
 	];
 
+
 	/**
-	 * The constructor of this class
-	 *
-	 * @param ClassManager $cm
 	 * @param Configuration $config
 	 */
 	public function __construct(Configuration $config) {

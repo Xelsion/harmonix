@@ -57,6 +57,7 @@ class ConnectionManager {
 	/**
 	 * Adds a connection the available connections
 	 *
+	 * @param string $key
 	 * @param ADBConnection $conn
 	 */
 	public function addConnection(string $key, ADBConnection $conn): void {

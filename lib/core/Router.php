@@ -124,7 +124,7 @@ class Router {
 				}
 				$regex = str_replace("/", "\/", $route->path)
 						|> (static fn($x) => preg_replace("/{id}/", "([0-9]+)", $x))
-						|> (static fn($x) => preg_replace("/{uuid}/", "([a-f0-9-]{36})", $x))
+						|> (static fn($x) => preg_replace("/{uuid}/", "([0-9a-f]{8}-[0-9a-f]{4}-[47][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})", $x))
 						|> (static fn($x) => preg_replace("/{[a-zA-Z|_-]+_id}/", "([0-9]+)", $x))
 						|> (static fn($x) => preg_replace("/{[a-zA-Z|_-]+}/", "([\w]+)", $x));
 

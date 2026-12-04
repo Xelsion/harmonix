@@ -197,15 +197,24 @@ class TestController extends AController {
 		for( $i = 0; $i < 100; $i++ ) {
 			$ll->add($i + 1);
 		}
-		$results = $ll->where(fn($e) => $e <= $max && $e >= $min)
-			->select(fn($e) => $e . " Jahre")
-			->distinct()
-			->getAll()
+		$results = $ll->where(fn($e) => $e <= $max && $e >= $min)->select(fn($e) => $e . " Jahre")->distinct()->getAll()
 		;
 		$view = new Template(PATH_VIEWS . "tests/linq.html");
 		TemplateData::set("min", $min);
 		TemplateData::set("max", $max);
 		TemplateData::set("results", $results);
+		TemplateData::set("view", $view->parse(), true);
+		$template = new Template(PATH_VIEWS . "template.html");
+		return new HtmlResponse($template);
+	}
+
+	/**
+	 * @return AResponse
+	 * @throws SystemException
+	 */
+	#[Route("route/{uuid}", RequestMethod::GET)]
+	public function uuid(string $uuid): AResponse {
+		$view = new Template(PATH_VIEWS . "tests/uuid.html");
 		TemplateData::set("view", $view->parse(), true);
 		$template = new Template(PATH_VIEWS . "template.html");
 		return new HtmlResponse($template);

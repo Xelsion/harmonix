@@ -40,7 +40,7 @@ class RoleTree extends TreeWalker {
 	 * @param bool $force_reload
 	 * @return RoleTree
 	 */
-	public static function getInstance(bool $force_reload = false): RoleTree {
+	public static function getInstance(bool $force_reload = false): self {
 		if( static::$instance === null || $force_reload ) {
 			static::$instance = new RoleTree();
 		}

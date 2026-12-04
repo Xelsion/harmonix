@@ -3,6 +3,7 @@
 use lib\App;
 use lib\core\tree\Menu;
 use lib\helper\HtmlHelper;
+use lib\helper\StringHelper;
 
 $menu = App::getInstanceOf(Menu::class);
 $menu->createMenuItem(100, null, "Home", "/");
@@ -12,6 +13,8 @@ $menu->createMenuItem(203, 200, "Validator", "/tests/validator");
 $menu->createMenuItem(204, 200, "Math", "/tests/math");
 $menu->createMenuItem(205, 200, "Base64", "/tests/base64");
 $menu->createMenuItem(206, 200, "LinqList", "/tests/linq");
+
+$menu->createMenuItem(207, 200, "UUID", "/tests/route/" . StringHelper::generateUUIDv7());
 
 $menu_html = "";
 HtmlHelper::buildMenuHtml(null, $menu_html, $menu);
