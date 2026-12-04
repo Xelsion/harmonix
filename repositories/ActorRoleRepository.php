@@ -28,6 +28,8 @@ class ActorRoleRepository extends ARepository {
 	}
 
 	/**
+	 * Return the ActorRoleModel with the given id or an empty ActorRoleModel if not found
+	 *
 	 * @param int $id
 	 * @return ActorRoleModel
 	 * @throws SystemException
@@ -54,6 +56,8 @@ class ActorRoleRepository extends ARepository {
 	}
 
 	/**
+	 * Return the ActorRoleModel with the given id or an empty ActorRoleModel as array
+	 *
 	 * @param int $id
 	 * @return array
 	 * @throws SystemException
@@ -79,6 +83,8 @@ class ActorRoleRepository extends ARepository {
 	}
 
 	/**
+	 * Returns am array of all ActorRoleModels
+	 *
 	 * @return array
 	 * @throws SystemException
 	 */
@@ -139,6 +145,8 @@ class ActorRoleRepository extends ARepository {
 	}
 
 	/**
+	 * Returns an array of ActorRoleModels with the given conditions or an empty array
+	 *
 	 * @param array $conditions
 	 * @param string|null $order
 	 * @param string|null $direction
@@ -170,6 +178,8 @@ class ActorRoleRepository extends ARepository {
 	}
 
 	/**
+	 * Creates the given ActorRoleModel in the database
+	 *
 	 * @param ActorRoleModel $role
 	 * @return void
 	 * @throws SystemException
@@ -196,6 +206,8 @@ class ActorRoleRepository extends ARepository {
 	}
 
 	/**
+	 * Updates the given ActorRoleModel in the database
+	 *
 	 * @param ActorRoleModel $role
 	 * @return void
 	 * @throws SystemException
@@ -226,6 +238,8 @@ class ActorRoleRepository extends ARepository {
 	}
 
 	/**
+	 * Deletes the given ActorRoleModel from the database
+	 *
 	 * @param ActorRoleModel $role
 	 * @return void
 	 * @throws SystemException

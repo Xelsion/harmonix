@@ -30,6 +30,8 @@ class AccessRestrictionRepository extends ARepository {
 	}
 
 	/**
+	 * Return the AccessRestrictionModel with the given id or an empty AccessRestrictionModel if not found
+	 *
 	 * @param string $domain
 	 * @param string|null $controller
 	 * @param string|null $method
@@ -62,7 +64,7 @@ class AccessRestrictionRepository extends ARepository {
 	}
 
 	/**
-	 * Returns the entry with the given $id as associative array
+	 * Returns a AccessRestrictionModel that matches the given values as array
 	 *
 	 * @param int $id
 	 * @return array
@@ -89,7 +91,7 @@ class AccessRestrictionRepository extends ARepository {
 	}
 
 	/**
-	 * Returns all entries as an array of AccessRestrictionModels
+	 * Returns am array of all AccessRestrictionModels
 	 *
 	 * @return array
 	 * @throws SystemException
@@ -111,6 +113,8 @@ class AccessRestrictionRepository extends ARepository {
 	}
 
 	/**
+	 * Search for AccessRestrictionModels that matches the given conditions
+	 *
 	 * @param array $conditions
 	 * @param string|null $order
 	 * @param string|null $direction
@@ -142,6 +146,8 @@ class AccessRestrictionRepository extends ARepository {
 	}
 
 	/**
+	 * Creates the given AccessRestrictionModel in the database
+	 *
 	 * @param AccessRestrictionModel $restriction
 	 * @return void
 	 * @throws SystemException
@@ -168,7 +174,9 @@ class AccessRestrictionRepository extends ARepository {
 	}
 
 	/**
-	 * @param AccessRestriction $restriction
+	 * Updates the given AccessRestrictionModel in the database
+	 *
+	 * @param AccessRestrictionModel $restriction
 	 * @return void
 	 * @throws SystemException
 	 */
@@ -194,7 +202,9 @@ class AccessRestrictionRepository extends ARepository {
 	}
 
 	/**
-	 * @param AccessRestriction $restriction
+	 * Deletes the given AccessPermission from the database
+	 *
+	 * @param AccessRestrictionModel $restriction
 	 * @return void
 	 * @throws SystemException
 	 */
@@ -214,6 +224,8 @@ class AccessRestrictionRepository extends ARepository {
 	}
 
 	/**
+	 * Deletes all AccessRestrictionModels from the database
+	 *
 	 * @return void
 	 * @throws SystemException
 	 */

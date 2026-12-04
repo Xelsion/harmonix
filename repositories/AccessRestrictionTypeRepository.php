@@ -28,6 +28,8 @@ class AccessRestrictionTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Return the AccessRestrictionTypeModel with the given id or an empty AccessRestrictionTypeModel if not found
+	 *
 	 * @param int $id
 	 * @return AccessRestrictionTypeModel
 	 * @throws SystemException
@@ -54,6 +56,8 @@ class AccessRestrictionTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Returns a AccessRestrictionTypeModel that matches the given values as array
+	 *
 	 * @param int $id
 	 * @return array
 	 * @throws SystemException
@@ -79,6 +83,8 @@ class AccessRestrictionTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Returns am array of all AccessRestrictionTypeModels
+	 *
 	 * @return array
 	 * @throws SystemException
 	 */
@@ -99,6 +105,8 @@ class AccessRestrictionTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Search for AccessRestrictionTypeModel that matches the given conditions
+	 *
 	 * @param array $conditions
 	 * @param string|null $order
 	 * @param string|null $direction
@@ -112,7 +120,7 @@ class AccessRestrictionTypeRepository extends ARepository {
 	}
 
 	/**
-	 * Returns the total number of access restrictions
+	 * Returns the total number of access restrictions types
 	 *
 	 * @return int
 	 * @throws SystemException
@@ -131,6 +139,8 @@ class AccessRestrictionTypeRepository extends ARepository {
 
 
 	/**
+	 * Creates the given AccessRestrictionTypeModel in the database
+	 *
 	 * @param AccessRestrictionTypeModel $restriction_type
 	 * @return void
 	 * @throws SystemException
@@ -156,6 +166,8 @@ class AccessRestrictionTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Updates the given AccessRestrictionTypeModel in the database
+	 *
 	 * @param AccessRestrictionTypeModel $restriction_type
 	 * @return void
 	 * @throws SystemException
@@ -181,6 +193,8 @@ class AccessRestrictionTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Deletes the given AccessRestrictionTypeModel from the database
+	 *
 	 * @param AccessRestrictionTypeModel $restriction_type
 	 * @return void
 	 * @throws SystemException

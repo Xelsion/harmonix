@@ -30,6 +30,8 @@ class AccessPermissionRepository extends ARepository {
 	}
 
 	/**
+	 * Return the AccessPermissionModel with the given id or an empty AccessPermissionModel if not found
+	 *
 	 * @param int $actor_id
 	 * @param int $role_id
 	 * @param string $domain
@@ -66,6 +68,8 @@ class AccessPermissionRepository extends ARepository {
 	}
 
 	/**
+	 * Returns a AccessPermission that matches the given values as an array
+	 *
 	 * @param int $actor_id
 	 * @param int $role_id
 	 * @param string $domain
@@ -101,6 +105,8 @@ class AccessPermissionRepository extends ARepository {
 	}
 
 	/**
+	 * Returns am array of all AccessPermissionModels
+	 *
 	 * @return array
 	 * @throws SystemException
 	 */
@@ -120,6 +126,8 @@ class AccessPermissionRepository extends ARepository {
 	}
 
 	/**
+	 * Returns all AccessPermission for the given $actor
+	 *
 	 * @param Actor $actor
 	 * @return array
 	 * @throws SystemException
@@ -142,6 +150,8 @@ class AccessPermissionRepository extends ARepository {
 	}
 
 	/**
+	 * Delete all AccessPermission for the given $actor
+	 *
 	 * @param Actor $actor
 	 * @return void
 	 * @throws SystemException
@@ -161,6 +171,8 @@ class AccessPermissionRepository extends ARepository {
 	}
 
 	/**
+	 * Search for AccessPermissions that matches the given conditions
+	 *
 	 * @param array $conditions
 	 * @param string|null $order
 	 * @param string|null $direction
@@ -192,6 +204,8 @@ class AccessPermissionRepository extends ARepository {
 	}
 
 	/**
+	 * Creates the given AccessPermission in the database
+	 *
 	 * @param AccessPermission $permission
 	 * @return void
 	 * @throws SystemException
@@ -217,6 +231,8 @@ class AccessPermissionRepository extends ARepository {
 	}
 
 	/**
+	 * Updates the given AccessPermission in the database
+	 *
 	 * @param AccessPermission $permission
 	 * @return void
 	 */
@@ -225,6 +241,8 @@ class AccessPermissionRepository extends ARepository {
 	}
 
 	/**
+	 * Deletes the given AccessPermission from the database
+	 *
 	 * @param AccessPermission $permission
 	 * @return void
 	 * @throws SystemException

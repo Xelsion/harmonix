@@ -29,6 +29,8 @@ class SessionRepository extends ARepository {
 	}
 
 	/**
+	 * Return the SessionModel with the given id or an empty SessionModel if not found
+	 *
 	 * @param string $id
 	 * @return SessionModel
 	 * @throws SystemException
@@ -55,6 +57,8 @@ class SessionRepository extends ARepository {
 	}
 
 	/**
+	 * Returns a SessionModel that matches the given values as array
+	 *
 	 * @param string $id
 	 * @return array
 	 * @throws SystemException
@@ -80,6 +84,8 @@ class SessionRepository extends ARepository {
 	}
 
 	/**
+	 * Returns am array of all SessionModels
+	 *
 	 * @return array
 	 * @throws SystemException
 	 */
@@ -100,6 +106,7 @@ class SessionRepository extends ARepository {
 	}
 
 	/**
+	 * Creates the given SessionModel in the database
 	 *
 	 * @param SessionModel $session
 	 * @return void
@@ -125,6 +132,8 @@ class SessionRepository extends ARepository {
 	}
 
 	/**
+	 * Updates the given SessionModel in the database
+	 *
 	 * @param SessionModel $session
 	 * @return void
 	 * @throws SystemException
@@ -158,6 +167,8 @@ class SessionRepository extends ARepository {
 	}
 
 	/**
+	 * Deletes the given SessionModel from the database
+	 *
 	 * @param SessionModel $session
 	 * @return void
 	 * @throws SystemException

@@ -28,6 +28,8 @@ class ActorTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Return the ActorTypeModel with the given id or an empty ActorTypeModel if not found
+	 *
 	 * @param int $id
 	 * @return mixed
 	 * @throws SystemException
@@ -54,6 +56,8 @@ class ActorTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Return the ActorTypeModel with the given id or an empty ActorTypeModel as array
+	 *
 	 * @param int $id
 	 * @return array
 	 * @throws SystemException
@@ -79,6 +83,8 @@ class ActorTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Returns am array of all ActorTypeModels
+	 *
 	 * @return array
 	 * @throws SystemException
 	 */
@@ -130,6 +136,8 @@ class ActorTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Creates the given ActorTypeModel in the database
+	 *
 	 * @param ActorTypeModel $type
 	 * @return void
 	 * @throws SystemException
@@ -150,6 +158,8 @@ class ActorTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Updates the given ActorTypeModel in the database
+	 *
 	 * @param ActorTypeModel $type
 	 * @return void
 	 * @throws SystemException
@@ -173,6 +183,8 @@ class ActorTypeRepository extends ARepository {
 	}
 
 	/**
+	 * Deletes the given ActorTypeModel from the database
+	 *
 	 * @param ActorTypeModel $type
 	 * @return void
 	 * @throws SystemException

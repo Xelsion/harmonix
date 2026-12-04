@@ -29,6 +29,8 @@ class TokenRepository extends ARepository {
 	}
 
 	/**
+	 * Return the Token with the given id or an empty Token if not found
+	 *
 	 * @param string $id
 	 * @return Token
 	 * @throws SystemException
@@ -51,6 +53,8 @@ class TokenRepository extends ARepository {
 	}
 
 	/**
+	 * Returns a Token that matches the given values as array
+	 *
 	 * @param string $id
 	 * @return array
 	 * @throws SystemException
@@ -71,6 +75,8 @@ class TokenRepository extends ARepository {
 	}
 
 	/**
+	 * Returns am array of all Tokens
+	 *
 	 * @return array
 	 * @throws SystemException
 	 */
@@ -91,6 +97,8 @@ class TokenRepository extends ARepository {
 	}
 
 	/**
+	 * Creates the given TokenModel in the database
+	 *
 	 * @param TokenModel $token
 	 * @return void
 	 * @throws SystemException
@@ -113,6 +121,8 @@ class TokenRepository extends ARepository {
 	}
 
 	/**
+	 * Updates the given TokenModel in the database
+	 *
 	 * @param TokenModel $token
 	 * @return void
 	 * @throws SystemException
@@ -136,6 +146,8 @@ class TokenRepository extends ARepository {
 	}
 
 	/**
+	 * Deletes the given TokenModel from the database
+	 *
 	 * @param TokenModel $token
 	 * @return void
 	 * @throws SystemException
